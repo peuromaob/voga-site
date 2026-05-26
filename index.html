@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VOGA — Moda Contemporânea</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">VOGA</a>
+  <ul class="nav-links">
+    <li><a href="#catalogo">Catálogo</a></li>
+    <li><a href="#novidades">Novidades</a></li>
+    <li><a href="#categorias">Categorias</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-cart" onclick="openCart()">
+      🛍 Carrinho
+      <span class="cart-count" id="cartCount">0</span>
+    </button>
+    <button class="hamburger" onclick="toggleMobileNav()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE NAV -->
+<div class="mobile-nav" id="mobileNav">
+  <a href="#catalogo" onclick="closeMobileNav()">Catálogo</a>
+  <a href="#novidades" onclick="closeMobileNav()">Novidades</a>
+  <a href="#categorias" onclick="closeMobileNav()">Categorias</a>
+  <a href="#contato" onclick="closeMobileNav()">Contato</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">✦ Nova Coleção 2026</span>
+    <h1 class="hero-title">Moda que<br>conta sua<br><em>história.</em></h1>
+    <p class="hero-desc">Peças exclusivas com design contemporâneo. Cada coleção é criada para mulheres e homens que valorizam estilo e autenticidade.</p>
+    <div class="hero-btns">
+      <a href="#catalogo" class="btn-primary">Ver Catálogo</a>
+      <a href="#novidades" class="btn-outline">Novidades</a>
+    </div>
+  </div>
+  <div class="hero-image">
+    <img src="https://cdn-static.farfetch-contents.com/cms-ccloud/caas/v1/media/10637272/data/cc2989d97a1462765e2b8852f978cdf4/16x9/2560/mw-jil-sander-brand-header-img.jpeg" alt="baneer" style="width:100%;height:100%;object-fit:cover;">
+      <strong>+200</strong>
+      <span>Peças Exclusivas</span>
+    </div>
+    <div class="hero-float">FREE<br>SHIP</div>
+  </div>
+</section>
+
+<!-- PROMO TICKER -->
+<div class="promo-banner">
+  <div class="promo-track">
+    Frete grátis acima de R$299 <span>✦</span> Nova coleção outono/inverno <span>✦</span> Até 40% OFF em selecionados <span>✦</span> Troca grátis em 30 dias <span>✦</span> Frete grátis acima de R$299 <span>✦</span> Nova coleção outono/inverno <span>✦</span> Até 40% OFF em selecionados <span>✦</span> Troca grátis em 30 dias <span>✦</span>
+  </div>
+</div>
+
+<!-- CATEGORIAS -->
+<section id="categorias"> 
+  <div class="section-header">
+    <span class="section-label">Explore</span>
+    <h2 class="section-title">Nossas <em>Categorias</em></h2>
+  </div>
+  <div class="categories-grid">
+    <!-- feminino -->
+    <div class="category-card" onclick="filterCategory('Feminino')">
+      <div class="cat-bg">
+        <img src="https://cdn-static.farfetch-contents.com/cms-ccloud/caas/v1/media/10675552/data/6919a46066730464ec4f2f9eca76f9ae/3x4_four-columns/480/2026-05-25-ww-webapp-isabel-marant-vacation-isabel-marant-multicategory-img.jpeg" alt="Feminino">
+      </div>
+      <div class="cat-label">
+        <small>23 peças</small>
+        <strong>Feminino</strong>
+      </div>
+    </div>
+    <!-- masculino -->
+    <div class="category-card" onclick="filterCategory('Masculino')">
+      <div class="cat-bg">
+        <img src="https://cdn-static.farfetch-contents.com/cms-ccloud/caas/v1/media/10677388/data/f883fbd190693fed08b5ea7c834fcb76/3x4_four-columns/480/2026-05-25-mw-webapp-casablanca-vacation-casablanca-multicategory-img.jpeg" alt="Masculino">
+      </div>
+      <div class="cat-label">
+        <small>18 peças</small>
+        <strong>Masculino</strong>
+      </div>
+    </div>
+    <!-- acessórios -->
+    <div class="category-card" onclick="filterCategory('Acessórios')">
+      <div class="cat-bg">
+        <img src="https://cdn-static.farfetch-contents.com/cms-ccloud/caas/v1/media/10677328/data/ceacf3ffd70280b202c4e60a3e526819/3x4_four-columns/480/2026-05-25-mw-webapp-luggage-holdalls-vacation-multibrand-multicategory-img.jpeg" alt="Acessórios">
+      </div>
+      <div class="cat-label">
+        <small>15 peças</small>
+        <strong>Acessórios</strong>
+      </div>
+    </div>
+    <!-- calçados -->
+    <div class="category-card" onclick="filterCategory('Calçados')">
+
+      <div class="cat-bg">
+        <img src="https://c.bannerflow.net/io/api/image/optimize?u=https%3A%2F%2Fc.bannerflow.net%2Faccounts%2Ffarfetch%2F5885fca2b801c913d4b04244%2Fpublished%2F17537685%2F19584332%2Fc7ad6c4f-ee82-4e21-89e2-b17209ca7821.jpg&w=660&h=768&q=85&f=webp&rt=cover&x1=0&y1=0&x2=1980&y2=2304&cId=17537685" alt="Calçados">
+      </div>
+
+      <div class="cat-label">
+        <small>12 peças</small>
+        <strong>Calçados</strong>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATÁLOGO -->
+<section id="catalogo">
+  <div class="section-header">
+    <span class="section-label">Produtos</span>
+    <h2 class="section-title">Catálogo <em>Completo</em></h2>
+  </div>
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-btn active" onclick="filterProducts('todos', this)">Todos</button>
+    <button class="filter-btn" onclick="filterProducts('Feminino', this)">Feminino</button>
+    <button class="filter-btn" onclick="filterProducts('Masculino', this)">Masculino</button>
+    <button class="filter-btn" onclick="filterProducts('Acessórios', this)">Acessórios</button>
+    <button class="filter-btn" onclick="filterProducts('Calçados', this)">Calçados</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- BANNER SPLIT -->
+<div class="banner-split">
+  <div class="banner-left">
+    <span class="section-label">✦ Oferta Especial</span>
+    <h2>Até 40% OFF<br>na Seção<br>Premium</h2>
+    <p>Peças de alto padrão com desconto exclusivo por tempo limitado. Não perca essa oportunidade.</p>
+    <a href="#catalogo" class="btn-white">Aproveitar Agora</a>
+  </div>
+  <div class="banner-right">
+    <img src="https://cdn-static.farfetch-contents.com/cms-ccloud/caas/v1/media/10675652/data/6c626babbb1cb20936330d5137a447b3/3x4_messaging-side/936/2026-05-25-ww-webapp-sh-styling-suede-vacation-multibrand-multicategory-img.jpeg" alt="Fashion banner" style="width:100%;height:100%;object-fit:cover;">
+  </div>
+</div>
+
+<!-- NOVIDADES -->
+<section id="novidades">
+  <div class="section-header">
+    <span class="section-label">Recém chegadas</span>
+    <h2 class="section-title">Seção <em>Novidades</em></h2>
+  </div>
+  <div class="new-grid" id="novidadesGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contato">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">VOGA</div>
+      <p class="footer-desc">Moda contemporânea com design exclusivo. Peças criadas para quem valoriza estilo, qualidade e autenticidade em cada detalhe.</p>
+      <div class="footer-social">
+        <a class="social-btn" href="#">ig</a>
+        <a class="social-btn" href="#">fb</a>
+        <a class="social-btn" href="#">tt</a>
+        <a class="social-btn" href="#">yt</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Loja</h4>
+      <ul>
+        <li><a href="#">Catálogo</a></li>
+        <li><a href="#">Novidades</a></li>
+        <li><a href="#">Promoções</a></li>
+        <li><a href="#">Lookbook</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Atendimento</h4>
+      <ul>
+        <li><a href="#">Minha conta</a></li>
+        <li><a href="#">Meus pedidos</a></li>
+        <li><a href="#">Trocas e devoluções</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contato</h4>
+      <ul>
+        <li><a href="#">contato@voga.com.br</a></li>
+        <li><a href="#">(61) 9 9999-0000</a></li>
+        <li><a href="#">Brasília, DF</a></li>
+        <li><a href="#">Seg–Sex: 9h–18h</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 VOGA — Todos os direitos reservados</span>
+    <span>Feito com 🤍 para o Curso Técnico SENAC-DF</span>
+  </div>
+</footer>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="closeCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h2>Carrinho</h2>
+    <button class="cart-close" onclick="closeCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="cart-empty-icon">🛍️</div>
+      <p>Seu carrinho está vazio.<br>Adicione algumas peças!</p>
+    </div>
+  </div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">R$ 0,00</span>
+    </div>
+    <button class="btn-checkout" onclick="openCheckout()">Finalizar Compra →</button>
+  </div>
+</div>
+
+<!-- PRODUCT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="productModal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div class="modal-img" id="modalImg"></div>
+    <div class="modal-info">
+      <p class="product-cat" id="modalCat"></p>
+      <h2 id="modalName"></h2>
+      <p class="modal-desc" id="modalDesc"></p>
+      <div class="modal-price" id="modalPrice"></div>
+      <p class="size-label">Tamanho</p>
+      <div class="sizes" id="modalSizes"></div>
+      <button class="btn-primary" id="modalAddBtn" style="width:100%;text-align:center">Adicionar ao Carrinho</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════
+     CHECKOUT SCREEN
+════════════════════════════════ -->
+<div class="checkout-screen" id="checkoutScreen">
+
+  <div class="checkout-topbar">
+    <span class="nav-logo">VOGA</span>
+    <button onclick="closeCheckout()">← Voltar à loja</button>
+  </div>
+
+  <div class="checkout-steps">
+    <div class="checkout-step active" id="step1">
+      <span class="step-num">1</span>
+      <span>Entrega</span>
+    </div>
+    <div class="step-divider"></div>
+    <div class="checkout-step" id="step2">
+      <span class="step-num">2</span>
+      <span>Pagamento</span>
+    </div>
+    <div class="step-divider"></div>
+    <div class="checkout-step" id="step3">
+      <span class="step-num">3</span>
+      <span>Revisão</span>
+    </div>
+  </div>
+
+  <div class="checkout-body">
+
+    <!-- LEFT: FORM -->
+    <div class="checkout-form" id="checkoutForm">
+
+      <!-- STEP 1: ENTREGA -->
+      <div id="formStep1">
+        <h3>Dados pessoais</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nome</label>
+            <input type="text" id="fname" placeholder="Seu nome" oninput="validateStep1()">
+          </div>
+          <div class="form-group">
+            <label>Sobrenome</label>
+            <input type="text" id="lname" placeholder="Sobrenome" oninput="validateStep1()">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>E-mail</label>
+            <input type="email" id="email" placeholder="email@exemplo.com" oninput="validateStep1()">
+          </div>
+          <div class="form-group">
+            <label>CPF</label>
+            <input type="text" id="cpf" placeholder="000.000.000-00" oninput="maskCpf(this); validateStep1()">
+          </div>
+        </div>
+
+        <h3 style="margin-top:2rem">Endereço de entrega</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>CEP</label>
+            <input type="text" id="cep" placeholder="00000-000" oninput="maskCep(this); fetchCep(this.value); validateStep1()">
+          </div>
+          <div class="form-group">
+            <label>Estado</label>
+            <select id="estado" onchange="validateStep1()">
+              <option value="">Selecione</option>
+              <option value="DF" selected>DF</option>
+              <option value="SP">SP</option>
+              <option value="RJ">RJ</option>
+              <option value="MG">MG</option>
+              <option value="RS">RS</option>
+              <option value="BA">BA</option>
+              <option value="PR">PR</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row full">
+          <div class="form-group">
+            <label>Rua / Logradouro</label>
+            <input type="text" id="rua" placeholder="Nome da rua" oninput="validateStep1()">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Número</label>
+            <input type="text" id="numero" placeholder="Nº" oninput="validateStep1()">
+          </div>
+          <div class="form-group">
+            <label>Complemento</label>
+            <input type="text" id="complemento" placeholder="Apto, Bloco...">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Bairro</label>
+            <input type="text" id="bairro" placeholder="Bairro" oninput="validateStep1()">
+          </div>
+          <div class="form-group">
+            <label>Cidade</label>
+            <input type="text" id="cidade" placeholder="Cidade" oninput="validateStep1()">
+          </div>
+        </div>
+
+        <h3 style="margin-top:2rem">Método de envio</h3>
+        <div class="shipping-options">
+          <label class="shipping-option selected" onclick="selectShipping(this, 0, 'PAC — 7 a 12 dias úteis')">
+            <input type="radio" name="ship" checked>
+            <div class="ship-info">
+              <strong>PAC — Correios</strong>
+              <small>7 a 12 dias úteis</small>
+            </div>
+            <span class="ship-price free">Grátis</span>
+          </label>
+          <label class="shipping-option" onclick="selectShipping(this, 19.9, 'SEDEX — 2 a 4 dias úteis')">
+            <input type="radio" name="ship">
+            <div class="ship-info">
+              <strong>SEDEX — Correios</strong>
+              <small>2 a 4 dias úteis</small>
+            </div>
+            <span class="ship-price">R$ 19,90</span>
+          </label>
+          <label class="shipping-option" onclick="selectShipping(this, 39.9, 'SEDEX 10 — até 10h do dia seguinte')">
+            <input type="radio" name="ship">
+            <div class="ship-info">
+              <strong>SEDEX 10</strong>
+              <small>Até 10h do próximo dia útil</small>
+            </div>
+            <span class="ship-price">R$ 39,90</span>
+          </label>
+        </div>
+
+        <button class="btn-primary" style="width:100%;text-align:center;margin-top:1rem" id="btnStep1" onclick="goToStep(2)" disabled>
+          Continuar para Pagamento →
+        </button>
+      </div>
+
+      <!-- STEP 2: PAGAMENTO -->
+      <div id="formStep2" style="display:none">
+        <h3>Forma de pagamento</h3>
+        <div class="payment-tabs">
+          <button class="pay-tab active" onclick="setPayTab('cartao', this)">💳 Cartão</button>
+          <button class="pay-tab" onclick="setPayTab('pix', this)">⚡ PIX</button>
+          <button class="pay-tab" onclick="setPayTab('boleto', this)">📄 Boleto</button>
+        </div>
+
+        <!-- CARTÃO -->
+        <div id="payCartao">
+          <div class="card-flags">
+            <div class="card-flag">VISA</div>
+            <div class="card-flag">MC</div>
+            <div class="card-flag">ELO</div>
+            <div class="card-flag">AMEX</div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label>Número do cartão</label>
+              <input type="text" id="cardNum" placeholder="0000 0000 0000 0000" oninput="maskCard(this); validateStep2()">
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label>Nome no cartão</label>
+              <input type="text" id="cardName" placeholder="Como aparece no cartão" oninput="validateStep2()">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Validade</label>
+              <input type="text" id="cardExp" placeholder="MM/AA" oninput="maskExp(this); validateStep2()">
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" id="cardCvv" placeholder="000" maxlength="4" oninput="validateStep2()">
+            </div>
+          </div>
+          <div class="form-row full">
+            <div class="form-group">
+              <label>Parcelas</label>
+              <select id="parcelas" onchange="updateInstallments()">
+                <option value="1">1x sem juros</option>
+                <option value="2">2x sem juros</option>
+                <option value="3">3x sem juros</option>
+                <option value="6">6x sem juros</option>
+                <option value="12">12x com juros (1,99%)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- PIX -->
+        <div id="payPix" style="display:none">
+          <div class="pix-box">
+            <strong style="color:var(--success);font-size:1rem">5% de desconto no PIX!</strong>
+            <div class="pix-qr">⬛</div>
+            <p>Escaneie o QR Code acima ou copie a chave abaixo no seu aplicativo de banco.</p>
+            <div class="pix-key" id="pixKey">voga@pagamentos.com.br</div>
+            <p>O pagamento é confirmado em até <strong style="color:var(--text)">2 minutos</strong>.<br>O pedido expira em 30 minutos.</p>
+          </div>
+        </div>
+
+        <!-- BOLETO -->
+        <div id="payBoleto" style="display:none">
+          <div class="pix-box">
+            <div class="pix-qr" style="font-size:2rem">📄</div>
+            <p>O boleto bancário vence em <strong style="color:var(--text)">3 dias úteis</strong>.<br>Após o pagamento, o pedido é confirmado em até <strong style="color:var(--text)">2 dias úteis</strong>.</p>
+            <p style="margin-top:.75rem;font-size:.8rem;color:var(--muted)">O boleto será gerado após a confirmação do pedido e enviado para o e-mail cadastrado.</p>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:1rem;margin-top:1.5rem">
+          <button class="btn-outline" style="flex:1;text-align:center" onclick="goToStep(1)">← Voltar</button>
+          <button class="btn-primary" style="flex:2;text-align:center" id="btnStep2" onclick="goToStep(3)">Revisar Pedido →</button>
+        </div>
+      </div>
+
+      <!-- STEP 3: REVISÃO -->
+      <div id="formStep3" style="display:none">
+        <h3>Revisão do pedido</h3>
+
+        <div style="background:var(--tag-bg);border-radius:4px;padding:1.2rem;margin-bottom:1.5rem">
+          <p style="font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem">Entrega</p>
+          <p id="reviewAddress" style="font-size:.9rem;line-height:1.6"></p>
+          <p id="reviewShipping" style="font-size:.8rem;color:var(--accent-dark);margin-top:.3rem"></p>
+        </div>
+
+        <div style="background:var(--tag-bg);border-radius:4px;padding:1.2rem;margin-bottom:2rem">
+          <p style="font-size:.72rem;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem">Pagamento</p>
+          <p id="reviewPayment" style="font-size:.9rem"></p>
+        </div>
+
+        <div style="background:#e8f5ee;border-radius:4px;padding:1rem 1.2rem;margin-bottom:1.5rem;border-left:3px solid var(--success)">
+          <p style="font-size:.85rem;color:var(--success)">✅ Seus dados estão protegidos com criptografia SSL de 256 bits.</p>
+        </div>
+
+        <div style="display:flex;gap:1rem">
+          <button class="btn-outline" style="flex:1;text-align:center" onclick="goToStep(2)">← Voltar</button>
+          <button class="btn-primary" style="flex:2;text-align:center;background:var(--success)" onclick="confirmOrder()">
+            ✓ Confirmar Pedido
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: ORDER SUMMARY -->
+    <div class="order-summary">
+      <h3>Resumo do pedido</h3>
+      <div id="orderItems"></div>
+      <hr class="order-divider">
+      <div class="coupon-row">
+        <input type="text" id="couponInput" placeholder="Código de desconto">
+        <button onclick="applyCoupon()">Aplicar</button>
+      </div>
+      <p class="coupon-ok" id="couponOk">✓ Cupom VOGA10 aplicado — 10% OFF!</p>
+      <hr class="order-divider">
+      <div class="order-line">
+        <span>Subtotal</span>
+        <span id="summarySubtotal">R$ 0,00</span>
+      </div>
+      <div class="order-line" id="summaryDiscountLine" style="display:none">
+        <span>Desconto cupom</span>
+        <span id="summaryDiscount" style="color:var(--success)"></span>
+      </div>
+      <div class="order-line" id="summaryShipLine">
+        <span>Frete</span>
+        <span id="summaryShip">Grátis</span>
+      </div>
+      <div class="order-total">
+        <span>Total</span>
+        <span id="summaryTotal">R$ 0,00</span>
+      </div>
+      <div id="installmentInfo" style="text-align:right;font-size:.75rem;color:var(--muted);margin-top:.4rem"></div>
+      <div class="secure-badge">
+        <span>🔒</span>
+        <span>Ambiente seguro — SSL 256 bits</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SUCCESS SCREEN -->
+<div class="success-screen" id="successScreen">
+  <div class="success-icon">✅</div>
+  <h2>Pedido confirmado!</h2>
+  <p>Obrigado pela sua compra na VOGA. Você receberá um e-mail de confirmação em breve.</p>
+  <div class="order-code" id="successOrderCode">#VOG-000000</div>
+  <p style="font-size:.85rem">Acompanhe seu pedido pelo e-mail cadastrado ou pela área <strong>Meus Pedidos</strong>.</p>
+  <div class="success-actions">
+    <button class="btn-outline" onclick="backToStore()">← Voltar à loja</button>
+    <button class="btn-primary" onclick="backToStore()">Continuar comprando</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── PRODUCTS DATA ───────────────────────────────────────────────
+const products = [
+  { id:1,  name:'Blazer Alfaiataria',    cat:'Feminino',   img:'https://chuabrand.cdn.magazord.com.br/img/2025/05/produto/9449/blazer-alfaiataria-evie-estrutura-refinada-toque-moderno.jpg',             price:389,  oldPrice:520,  badge:'-25%', desc:'Blazer oversized com caimento impecável. Fabricado em lã italiana de alta qualidade. Versátil para looks formais e casuais.', isNew:true },
+  { id:2,  name:'Calça Bootcut Jeans ',        cat:'Feminino',   img:'https://shoulder.fbitsstatic.net/img/p/calca-jeans-bootcut-base-cintura-media-157317/395780-20.jpg?w=1200&v=202509101810',                                    price:249,  oldPrice:null, badge:null,   desc:'Corte wide leg com cintura alta. Tecido fluido com toque suave. Disponível em diversas cores da estação.', isNew:true },
+  { id:3,  name:'Vestido Midi Plissado', cat:'Feminino',   img:'https://paconcept.com.br/media/catalog/product/cache/1/image/85e4522595efc69f496374d01ef2bf13/_/p/_pic7690.jpg',                                    price:319,  oldPrice:420,  badge:'SALE', desc:'Vestido midi com plissado elegante. Ideal para ocasiões especiais e eventos. Toque leve e movement fluido.', isNew:false },
+  { id:4,  name:'Camisa Linho',          cat:'Masculino',  img:'https://empty.cdn.magazord.com.br/img/2024/10/produto/4285/31-camisa-linho.jpeg?ims=630x840',                                    price:199,  oldPrice:null, badge:null,   desc:'Camisa 100% linho italiano, perfeita para o clima quente. Corte relaxed com acabamento premium.', isNew:false },
+  { id:5,  name:'Jaqueta Jeans Premium', cat:'Masculino',  img:'https://adaptive-images.uooucdn.com.br/ik-seo/tr:w-1100,h-1594,c-at_max,pr-true,q-90/a22458-ogxytnkymd0/pv/a5/48/3a/d38e87ebb6ca1fcbf6a39b49ef/jaqueta-jeans-double-black-focca-large-10.jpg',                                       price:459,  oldPrice:600,  badge:'-23%', desc:'Jaqueta jeans com lavagem especial e detalhes bordados. Peça atemporal que combina com qualquer look.', isNew:true },
+  { id:6,  name:'Tabi Couro Suave',     cat:'Calçados',   img:'https://cdn-images.farfetch-contents.com/17/93/22/06/17932206_53962593_600.jpg',                                       price:499,  oldPrice:null, badge:'NEW',  desc:'Tênis em couro legítimo com solado confortável. Design minimalista e contemporâneo para o dia a dia.', isNew:true },
+  { id:7,  name:'Bolsa Kate Spade',     cat:'Acessórios', img:'https://cdn-images.farfetch-contents.com/25/74/15/98/25741598_55823308_600.jpg',                                       price:289,  oldPrice:380,  badge:'-24%', desc:'Bolsa estruturada em couro sintético de alta qualidade. Espaçosa com compartimentos internos organizados.', isNew:false },
+  { id:8,  name:'Salto Preto',   cat:'Calçados',   img:'https://cdn-images.farfetch-contents.com/22/37/17/07/22371707_52816436_300.jpg',                                       price:229,  oldPrice:null, badge:null,   desc:'Sandália com plataforma de 5cm. Design sofisticado com tiras ajustáveis e solado antiderrapante.', isNew:false },
+  { id:9,  name:'Cinto OUR LEGACY',cat:'Acessórios', img:'https://cdn-images.farfetch-contents.com/18/96/66/49/18966649_41361501_600.jpg',                                       price:159,  oldPrice:200,  badge:'SALE', desc:'Cinto reversível em couro legítimo. Um lado liso, outro texturizado. Fivela dourada com acabamento fosco.', isNew:false },
+  { id:10, name:'Moletom Rough',     cat:'Masculino',  img:'https://cdn-images.farfetch-contents.com/27/07/06/59/27070659_58495307_600.jpg',                                       price:279,  oldPrice:null, badge:null,   desc:'Moletom com caimento oversized e tecido macio. Estampas exclusivas da nova coleção outono/inverno.', isNew:true },
+  { id:11, name:'Saia Midi Floral',      cat:'Feminino',   img:'https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=600&q=80',                                    price:189,  oldPrice:240,  badge:'-21%', desc:'Saia midi com estampa floral exclusiva. Tecido leve e levemente transparente. Perfeita para o verão.', isNew:false },
+  { id:12, name:'Óculos Retrô',          cat:'Acessórios', img:'https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=600&q=80',                                    price:129,  oldPrice:null, badge:'NEW',  desc:'Armação retrô em acetato premium com lentes polarizadas UV400. Tendência absoluta da estação.', isNew:true },
+];
+
+const sizes = ['PP','P','M','G','GG'];
+let cart = [];
+let selectedSize = 'M';
+let currentProduct = null;
+
+// Shipping & discount state
+let shippingCost = 0;
+let shippingLabel = 'PAC — 7 a 12 dias úteis';
+let discountPercent = 0;
+let paymentMethod = 'cartao';
+
+// ─── RENDER PRODUCTS ──────────────────────────────────────────────
+function renderProducts(filter = 'todos') {
+  const grid = document.getElementById('productsGrid');
+  const filtered = filter === 'todos' ? products : products.filter(p => p.cat === filter);
+  grid.innerHTML = filtered.map(p => `
+    <div class="product-card" onclick="openModal(${p.id})">
+      <div class="product-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge ? `<div class="product-badge">${p.badge}</div>` : ''}
+        <button class="product-wish" onclick="event.stopPropagation();wishItem(this)">🤍</button>
+        <div class="product-overlay">
+          <button class="btn-add" onclick="event.stopPropagation();addToCart(${p.id})">+ Adicionar</button>
+        </div>
+      </div>
+      <div class="product-info">
+        <div class="product-cat">${p.cat}</div>
+        <div class="product-name">${p.name}</div>
+        <div class="product-price">
+          <span class="price-current">R$ ${fmt(p.price)}</span>
+          ${p.oldPrice ? `<span class="price-old">R$ ${fmt(p.oldPrice)}</span>` : ''}
+          ${p.badge && p.badge.includes('%') ? `<span class="price-off">${p.badge}</span>` : ''}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function renderNovidades() {
+  const news = products.filter(p => p.isNew).slice(0, 3);
+  document.getElementById('novidadesGrid').innerHTML = news.map((p, i) => `
+    <div class="new-card${i===1?' featured':''}">
+      <div class="new-card-img"><img src="${p.img}" alt="${p.name}" loading="lazy"></div>
+      <div class="new-card-info">
+        <p>${p.cat}</p>
+        <h3>${p.name}</h3>
+        <strong>R$ ${fmt(p.price)}</strong>
+      </div>
+    </div>
+  `).join('');
+}
+
+function fmt(n) { return n.toFixed(2).replace('.',','); }
+
+// ─── FILTER ───────────────────────────────────────────────────────
+function filterProducts(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts(cat);
+}
+
+function filterCategory(cat) {
+  document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => {
+    document.querySelectorAll('.filter-btn').forEach(b => {
+      b.classList.remove('active');
+      if (b.textContent === cat) b.classList.add('active');
+    });
+    renderProducts(cat);
+  }, 600);
+}
+
+// ─── MODAL ────────────────────────────────────────────────────────
+function openModal(id) {
+  currentProduct = products.find(p => p.id === id);
+  if (!currentProduct) return;
+  document.getElementById('modalImg').innerHTML = `<img src="${currentProduct.img}" alt="${currentProduct.name}">`;
+  document.getElementById('modalCat').textContent = currentProduct.cat;
+  document.getElementById('modalName').textContent = currentProduct.name;
+  document.getElementById('modalDesc').textContent = currentProduct.desc;
+  document.getElementById('modalPrice').textContent = `R$ ${fmt(currentProduct.price)}`;
+  selectedSize = 'M';
+  document.getElementById('modalSizes').innerHTML = sizes.map(s =>
+    `<button class="size-btn${s===selectedSize?' selected':''}" onclick="selectSize('${s}',this)">${s}</button>`
+  ).join('');
+  document.getElementById('modalAddBtn').onclick = () => { addToCart(currentProduct.id); closeModal(); };
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(e) {
+  if (e && e.target !== document.getElementById('modalOverlay') && !e.target.classList.contains('modal-close')) return;
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function selectSize(s, btn) {
+  selectedSize = s;
+  document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+// ─── CART ─────────────────────────────────────────────────────────
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  if (!p) return;
+  const existing = cart.find(x => x.id === id);
+  if (existing) existing.qty++;
+  else cart.push({ ...p, qty: 1 });
+  updateCart();
+  showToast(`${p.name} adicionado ao carrinho!`);
+}
+
+function updateCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartTotal').textContent = `R$ ${fmt(subtotal)}`;
+
+  const itemsEl = document.getElementById('cartItems');
+  const footerEl = document.getElementById('cartFooter');
+
+  if (cart.length === 0) {
+    itemsEl.innerHTML = `<div class="cart-empty"><div class="cart-empty-icon">🛍️</div><p>Seu carrinho está vazio.<br>Adicione algumas peças!</p></div>`;
+    footerEl.style.display = 'none';
+  } else {
+    footerEl.style.display = 'block';
+    itemsEl.innerHTML = cart.map(item => `
+      <div class="cart-item">
+        <div class="cart-item-img"><img src="${item.img}" alt="${item.name}"></div>
+        <div class="cart-item-info">
+          <h4>${item.name}</h4>
+          <p>${item.cat} · Tam. ${selectedSize}</p>
+          <div class="cart-item-actions">
+            <button class="qty-btn" onclick="changeQty(${item.id},-1)">−</button>
+            <span>${item.qty}</span>
+            <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+            <button class="cart-item-remove" onclick="removeItem(${item.id})">🗑</button>
+          </div>
+        </div>
+        <span class="cart-item-price">R$ ${fmt(item.price*item.qty)}</span>
+      </div>
+    `).join('');
+  }
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+
+function removeItem(id) {
+  cart = cart.filter(x => x.id !== id);
+  updateCart();
+}
+
+function openCart() {
+  document.getElementById('cartDrawer').classList.add('open');
+  document.getElementById('cartOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeCart() {
+  document.getElementById('cartDrawer').classList.remove('open');
+  document.getElementById('cartOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ─── CHECKOUT ─────────────────────────────────────────────────────
+function openCheckout() {
+  if (cart.length === 0) { showToast('Adicione itens ao carrinho primeiro!'); return; }
+  closeCart();
+  document.getElementById('checkoutScreen').classList.add('open');
+  document.body.style.overflow = 'hidden';
+  goToStep(1);
+  renderOrderSummary();
+}
+
+function closeCheckout() {
+  document.getElementById('checkoutScreen').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function renderOrderSummary() {
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const discount = discountPercent > 0 ? subtotal * (discountPercent / 100) : 0;
+  const pixBonus = paymentMethod === 'pix' ? (subtotal - discount) * 0.05 : 0;
+  const total = subtotal - discount - pixBonus + shippingCost;
+
+  document.getElementById('orderItems').innerHTML = cart.map(item => `
+    <div class="order-item">
+      <div class="order-item-img">
+        <img src="${item.img}" alt="${item.name}">
+        <span class="order-item-qty">${item.qty}</span>
+      </div>
+      <div class="order-item-info">
+        <h4>${item.name}</h4>
+        <p>${item.cat} · Tam. ${selectedSize}</p>
+      </div>
+      <span class="order-item-price">R$ ${fmt(item.price * item.qty)}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('summarySubtotal').textContent = `R$ ${fmt(subtotal)}`;
+
+  const discLine = document.getElementById('summaryDiscountLine');
+  const discEl = document.getElementById('summaryDiscount');
+  if (discount > 0 || pixBonus > 0) {
+    discLine.style.display = 'flex';
+    discEl.textContent = `-R$ ${fmt(discount + pixBonus)}`;
+    discLine.querySelector('span:first-child').textContent = pixBonus > 0 ? 'Desconto PIX (5%)' : 'Desconto cupom (10%)';
+  } else {
+    discLine.style.display = 'none';
+  }
+
+  const shipEl = document.getElementById('summaryShip');
+  shipEl.textContent = shippingCost === 0 ? 'Grátis' : `R$ ${fmt(shippingCost)}`;
+  shipEl.style.color = shippingCost === 0 ? 'var(--success)' : '';
+
+  document.getElementById('summaryTotal').textContent = `R$ ${fmt(total)}`;
+  updateInstallments();
+}
+
+function goToStep(n) {
+  [1,2,3].forEach(i => {
+    document.getElementById(`formStep${i}`).style.display = i===n ? 'block' : 'none';
+    const stepEl = document.getElementById(`step${i}`);
+    stepEl.classList.remove('active','done');
+    if (i === n) stepEl.classList.add('active');
+    else if (i < n) stepEl.classList.add('done');
+  });
+
+  if (n === 3) buildReview();
+  document.querySelector('.checkout-body').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function buildReview() {
+  const fname = document.getElementById('fname').value;
+  const rua = document.getElementById('rua').value;
+  const num = document.getElementById('numero').value;
+  const bairro = document.getElementById('bairro').value;
+  const cidade = document.getElementById('cidade').value;
+  const estado = document.getElementById('estado').value;
+  const cep = document.getElementById('cep').value;
+
+  document.getElementById('reviewAddress').innerHTML =
+    `${fname} ${document.getElementById('lname').value}<br>${rua}, ${num} — ${bairro}<br>${cidade} / ${estado} · CEP ${cep}`;
+  document.getElementById('reviewShipping').textContent = `📦 ${shippingLabel}`;
+
+  let payText = '';
+  if (paymentMethod === 'cartao') {
+    const num4 = document.getElementById('cardNum').value.slice(-4).replace(/\D/g,'');
+    const parc = document.getElementById('parcelas').value;
+    payText = `💳 Cartão terminado em ****${num4} — ${parc}x`;
+  } else if (paymentMethod === 'pix') {
+    payText = '⚡ PIX — 5% de desconto aplicado!';
+  } else {
+    payText = '📄 Boleto bancário — até 3 dias úteis';
+  }
+  document.getElementById('reviewPayment').textContent = payText;
+}
+
+function selectShipping(el, cost, label) {
+  document.querySelectorAll('.shipping-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  shippingCost = cost;
+  shippingLabel = label;
+  renderOrderSummary();
+}
+
+function setPayTab(tab, btn) {
+  document.querySelectorAll('.pay-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  paymentMethod = tab;
+  document.getElementById('payCartao').style.display = tab === 'cartao' ? 'block' : 'none';
+  document.getElementById('payPix').style.display = tab === 'pix' ? 'block' : 'none';
+  document.getElementById('payBoleto').style.display = tab === 'boleto' ? 'block' : 'none';
+  document.getElementById('btnStep2').disabled = false;
+  renderOrderSummary();
+}
+
+function applyCoupon() {
+  const code = document.getElementById('couponInput').value.trim().toUpperCase();
+  if (code === 'VOGA10') {
+    discountPercent = 10;
+    document.getElementById('couponOk').style.display = 'block';
+    renderOrderSummary();
+    showToast('Cupom aplicado — 10% OFF!');
+  } else {
+    showToast('Cupom inválido. Tente VOGA10');
+  }
+}
+
+function updateInstallments() {
+  const sel = document.getElementById('parcelas');
+  if (!sel) return;
+  const parc = parseInt(sel.value);
+  const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const discount = discountPercent > 0 ? subtotal * 0.1 : 0;
+  let total = subtotal - discount + shippingCost;
+  let infoText = '';
+  if (parc === 12) {
+    total = total * Math.pow(1.0199, 12);
+    infoText = `12x de R$ ${fmt(total/12)} (total R$ ${fmt(total)})`;
+  } else if (parc > 1) {
+    infoText = `${parc}x de R$ ${fmt(total/parc)} sem juros`;
+  }
+  const el = document.getElementById('installmentInfo');
+  if (el) el.textContent = infoText;
+}
+
+function confirmOrder() {
+  const code = '#VOG-' + Math.floor(100000 + Math.random() * 900000);
+  document.getElementById('successOrderCode').textContent = code;
+  document.getElementById('successScreen').classList.add('open');
+  cart = [];
+  updateCart();
+  discountPercent = 0;
+  shippingCost = 0;
+  shippingLabel = 'PAC — 7 a 12 dias úteis';
+}
+
+function backToStore() {
+  document.getElementById('successScreen').classList.remove('open');
+  document.getElementById('checkoutScreen').classList.remove('open');
+  document.body.style.overflow = '';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── FORM VALIDATION ──────────────────────────────────────────────
+function validateStep1() {
+  const required = ['fname','lname','email','cep','rua','numero','bairro','cidade'];
+  const ok = required.every(id => document.getElementById(id).value.trim().length > 2) &&
+             document.getElementById('estado').value !== '';
+  document.getElementById('btnStep1').disabled = !ok;
+}
+
+function validateStep2() {
+  if (paymentMethod !== 'cartao') { document.getElementById('btnStep2').disabled = false; return; }
+  const num = document.getElementById('cardNum').value.replace(/\s/g,'');
+  const name = document.getElementById('cardName').value.trim();
+  const exp = document.getElementById('cardExp').value;
+  const cvv = document.getElementById('cardCvv').value;
+  document.getElementById('btnStep2').disabled = !(num.length >= 16 && name.length > 3 && exp.length === 5 && cvv.length >= 3);
+}
+
+// ─── MASKS ────────────────────────────────────────────────────────
+function maskCpf(el) {
+  let v = el.value.replace(/\D/g,'').slice(0,11);
+  if (v.length > 9) v = v.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/,'$1.$2.$3-$4');
+  else if (v.length > 6) v = v.replace(/(\d{3})(\d{3})(\d+)/,'$1.$2.$3');
+  else if (v.length > 3) v = v.replace(/(\d{3})(\d+)/,'$1.$2');
+  el.value = v;
+}
+
+function maskCep(el) {
+  let v = el.value.replace(/\D/g,'').slice(0,8);
+  if (v.length > 5) v = v.replace(/(\d{5})(\d+)/,'$1-$2');
+  el.value = v;
+}
+
+function maskCard(el) {
+  let v = el.value.replace(/\D/g,'').slice(0,16);
+  v = v.replace(/(.{4})/g,'$1 ').trim();
+  el.value = v;
+}
+
+function maskExp(el) {
+  let v = el.value.replace(/\D/g,'').slice(0,4);
+  if (v.length > 2) v = v.replace(/(\d{2})(\d+)/,'$1/$2');
+  el.value = v;
+}
+
+async function fetchCep(cep) {
+  const clean = cep.replace(/\D/g,'');
+  if (clean.length !== 8) return;
+  try {
+    const r = await fetch(`https://viacep.com.br/ws/${clean}/json/`);
+    const d = await r.json();
+    if (!d.erro) {
+      document.getElementById('rua').value = d.logradouro || '';
+      document.getElementById('bairro').value = d.bairro || '';
+      document.getElementById('cidade').value = d.localidade || '';
+      document.getElementById('estado').value = d.uf || '';
+      validateStep1();
+    }
+  } catch(e) {}
+}
+
+// ─── MISC ──────────────────────────────────────────────────────────
+function wishItem(btn) {
+  btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+function toggleMobileNav() { document.getElementById('mobileNav').classList.toggle('open'); }
+function closeMobileNav() { document.getElementById('mobileNav').classList.remove('open'); }
+
+// ─── INIT ─────────────────────────────────────────────────────────
+renderProducts();
+renderNovidades();
+</script>
+</body>
+</html>
